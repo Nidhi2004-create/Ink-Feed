@@ -1,0 +1,556 @@
+﻿    /* =========================
+       Theme Variables
+    ========================== */
+    :root {
+      --bg: #FFFBF5;
+      --card: #FFFBF5;
+      --border: #E8DDD0;
+      --muted: #6B5B45;
+      --subtle: #F5EDE0;
+      --text: #2D241B;
+      --accent: #F43F5E;
+      --shadow: rgba(244, 63, 94, 0.14);
+      --skeleton-a: #F5EDE0;
+      --skeleton-b: #EDE0D0;
+      --scroll-track: #F5EDE0;
+      --scroll-thumb: #D0C4B0;
+    }
+
+    body.dark {
+      --bg: #1C1917;
+      --card: #251E18;
+      --border: #3C3028;
+      --muted: #A89880;
+      --subtle: #2C2520;
+      --text: #F3EDE5;
+      --shadow: rgba(244, 63, 94, 0.22);
+      --skeleton-a: #2C2520;
+      --skeleton-b: #3C3028;
+      --scroll-track: #2C2520;
+      --scroll-thumb: #3C3028;
+    }
+
+    /* =========================
+       Global Base
+    ========================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      transition: background 0.2s ease-in-out, color 0.2s ease-in-out;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* =========================
+       Scrollbar
+    ========================== */
+    *::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: var(--scroll-track);
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 100px;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* =========================
+       Navbar
+    ========================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1.5px solid var(--border);
+      transition: background 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    }
+
+    .navbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .logo .dot {
+      color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .search-wrap {
+      width: min(460px, 100%);
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--subtle);
+      border: 1.5px solid transparent;
+      border-radius: 100px;
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease-in-out, background 0.2s ease-in-out;
+    }
+
+    .search-input:hover,
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    /* =========================
+       Tab Bar
+    ========================== */
+    .tabbar {
+      border-bottom: 1.5px solid var(--border);
+      background: var(--bg);
+    }
+
+    .tabbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 12px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    /* =========================
+       View Transition
+    ========================== */
+    .view {
+      display: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+    }
+
+    .view.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================
+       Category Pills
+    ========================== */
+    .categories {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      padding-bottom: 4px;
+    }
+
+    .cat-pill {
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 100px;
+      white-space: nowrap;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* =========================
+       Section Labels
+    ========================== */
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 6px 0 10px;
+    }
+
+    /* =========================
+       Shared Cards
+    ========================== */
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px var(--shadow);
+    }
+
+    .media {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      background: var(--subtle);
+    }
+
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fallback {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 12px;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .source-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .source-name {
+      font-variant: all-small-caps;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .title {
+      margin: 0 0 8px;
+      line-height: 1.3;
+      font-family: "Playfair Display", serif;
+    }
+
+    .desc {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .left-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-pill {
+      font-size: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--subtle);
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 100px;
+      text-transform: capitalize;
+      line-height: 1;
+    }
+
+    .read-more {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: gap 0.2s ease-in-out;
+    }
+
+    .card:hover .read-more {
+      gap: 8px;
+    }
+
+    .heart-btn {
+      border: none;
+      background: transparent;
+      color: #9e9386;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
+    }
+
+    .heart-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .heart-btn.saved {
+      color: var(--accent);
+    }
+
+    /* =========================
+       Hero Card
+    ========================== */
+    .hero {
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero .media {
+      height: 200px;
+    }
+
+    .hero .title {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    /* =========================
+       Grid Cards
+    ========================== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .news-card .media {
+      height: 110px;
+    }
+
+    .news-card .title {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    /* =========================
+       Load More Button
+    ========================== */
+    .load-more {
+      width: 100%;
+      margin-top: 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .load-more:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .load-more.loading {
+      opacity: 0.75;
+      cursor: wait;
+      animation: pulse 1s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    /* =========================
+       Skeleton Loader
+    ========================== */
+    .skeleton {
+      pointer-events: none;
+    }
+
+    .skeleton .media,
+    .skeleton .line,
+    .skeleton .chip {
+      background: linear-gradient(90deg, var(--skeleton-a) 0%, var(--skeleton-b) 50%, var(--skeleton-a) 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s linear infinite;
+      border-radius: 10px;
+    }
+
+    .skeleton .line {
+      height: 10px;
+      margin-bottom: 8px;
+    }
+
+    .skeleton .line.w-80 { width: 80%; }
+    .skeleton .line.w-60 { width: 60%; }
+    .skeleton .line.w-40 { width: 40%; }
+
+    .skeleton .chip {
+      width: 90px;
+      height: 12px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+
+    @keyframes shimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+
+    /* =========================
+       Message Cards
+    ========================== */
+    .message-card {
+      margin-top: 10px;
+      border: 1.5px dashed var(--border);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--muted);
+      text-align: center;
+      padding: 24px 18px;
+    }
+
+    .empty-big {
+      font-size: 34px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    /* =========================
+       Responsive
+    ========================== */
+    @media (max-width: 480px) {
+      .container {
+        padding: 12px;
+      }
+
+      .navbar-inner {
+        gap: 8px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .search-input {
+        font-size: 13px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero .title {
+        font-size: 20px;
+      }
+
+      .news-card .title {
+        font-size: 17px;
+      }
+    }
+  

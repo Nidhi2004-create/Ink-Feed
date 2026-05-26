@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ink.feed - News Aggregator</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================
+       Navbar + Tabs
+  ========================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="logo">Ink<span class="dot">.</span>feed</div>
+
+      <div class="nav-right">
+        <div class="search-wrap">
+          <input id="searchInput" class="search-input" type="text" placeholder="Search stories..." aria-label="Search stories" />
+        </div>
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">??</button>
+      </div>
+    </div>
+
+    <div class="tabbar">
+      <div class="tabbar-inner">
+        <button class="tab-btn active" data-tab="top">Top Stories</button>
+        <button class="tab-btn" data-tab="saved" id="savedTabBtn">?? Saved <span id="savedCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =========================
+         Top Stories View
+    ========================== -->
+    <section id="topView" class="view active">
+      <div id="categoryPills" class="categories"></div>
+
+      <div class="section-label">? Editor's pick</div>
+      <div id="heroWrap"></div>
+
+      <div class="section-label">? Latest stories</div>
+      <div id="gridWrap" class="grid"></div>
+
+      <button id="loadMoreBtn" class="load-more">Load more stories ↓</button>
+    </section>
+
+    <!-- =========================
+         Saved View
+    ========================== -->
+    <section id="savedView" class="view">
+      <div id="savedContent"></div>
+    </section>
+  </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
